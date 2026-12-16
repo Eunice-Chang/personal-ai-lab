@@ -16,6 +16,6 @@
 ## 接手顺序
 
 1. **AUTO** 从本机私有巡检记录获取专用账号和已登记的 SSH 身份，以它们建立非交互 SSH。启用批处理并通过已知主机密钥确认目标，使用 `whoami`、`hostname` 和 `id` 核对账号与分组。需要管理员操作时使用原有通道，并按任务取得相应授权。
-2. **APPROVAL / AUTO** 核对 OpenCode Go 的账户及授权。通过私有终端或受控凭证渠道配置 Hermes 的 `opencode-go` 提供商。在普通账号下完成一次最小真实模型调用，记录模型、返回结果及耗时。 [Hermes 提供商文档](https://hermesagent.com/docs/integrations/providers)
+2. **APPROVAL / AUTO** VPS 已通过 OpenCode Go 公共目录探测，下一项是由用户在私有 SSH 终端录入已有 Go 凭证。用该凭证核对可访问的模型，完成一次限轮次的 `opencode-go` 实际调用，再将通过验证的模型设为默认值。项目档案仅记录模型、结果与耗时。订阅或支付由用户决定。 [Hermes 提供商文档](https://hermesagent.com/docs/integrations/providers)
 3. **AUTO** 安装的 Hermes 程序位于专用账号的默认数据目录，使用已验证的官方用户级安装路径。系统包清单、服务基线和用户 shell 文件备份保留在 VPS 的受限位置。之后启用 Gateway 前先重新采集基线，核对监听范围，继续验收 Xray、x-ui 和 Cloudflared 的应用端到端链路。 [Hermes 安装文档](https://hermesagent.com/docs/getting-started/installation)
 4. **LAB / LEARN** 用 `hermes --version` 查看版本，然后练习分辨 SSH 登录、CLI 进程与后台 Gateway。配置模型后再做一次最小问答。备份密钥保管方案获批后演示隔离恢复，以数据和权限通过校验为验收条件。

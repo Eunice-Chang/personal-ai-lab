@@ -27,13 +27,14 @@
 | 22:49 | Hermes 系统依赖 | 用户批准后通过管理员通道安装 `git`、`xz-utils`、`libatomic1` 及必要依赖。比对实际软件包清单，新增 11 个包，既有包版本及安装状态保持一致。SSH、Tailscale、x-ui、Xray 和 Cloudflared 通过存活检查，nftables 规则及 Serve/Funnel 配置的前后快照一致。 |
 | 22:57 | Hermes CLI 与独立运行时 | 以专用普通账号运行经过哈希核对的官方安装脚本，安装稳定版 `v1.0.5`（`e84079c39520`）。在登录 shell 中确认启动命令可用，验证 `--version`、`--help` 及 `hermes pm doctor`（退出码 `0`）。Hermes 使用独立 Python 3.14.9，系统 Python 仍为 3.11.2。 [官方版本](https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.5) |
 | 22:58 | 安装后回归 | SSH、Tailscale、x-ui 单元及 Xray、Cloudflared 进程通过存活检查，三个基线 Tailnet TCP 端口可达。监听列表和 Serve/Funnel 映射与基线一致。第一次文本比对误报了 Funnel 摘要条目的顺序变化，按配置内容复核通过。未发现 Hermes 后台 Gateway、用户服务或 cron 项。此时约有 3.0 GiB 可用内存和 32 GiB 可用磁盘，Hermes 用户数据及程序目录合计约 2.8 GiB。 |
+| 23:07 | OpenCode Go 接入预检 | 普通账号的非交互 SSH 正常。已安装的 Hermes 注册了 `opencode-go`。从 VPS 请求 OpenCode Go 的公开目录，官方当前目录和 Hermes 内置入口均返回 HTTP 200、39 项；这验证了目录可达性。 [Hermes 提供商文档](https://hermesagent.com/docs/integrations/providers) · [OpenCode 模型目录文档](https://opencode.ai/docs/console/api/models/) |
 
 ### 失败、执行中和待人工授权
 
 | 状态 | 事项 | 验证依据或阻塞 |
 | --- | --- | --- |
 | 待人工授权 | 后续 Phase 1 服务器变更 | 持久化目录、软件和 Swap 变更尚待各自安排与批准。标准 Rootful Docker 安装会涉及潜在主机网络变更。 |
-| 待配置 | OpenCode Go 及诊断 | 全量 `hermes doctor` 退出码为 `1`，其两项待办都是 API 凭证未配置。运行时包诊断已通过。局部 npm 依赖报告中等严重性提示，启用相应界面前复核上游修复。模型调用仍需使用已授权的实际 OpenCode Go 凭证验收。 [Hermes 提供商文档](https://hermesagent.com/docs/integrations/providers) |
+| 待人工录入 | OpenCode Go 凭证与模型调用 | 本地环境和 VPS 的专用账号均未发现已配置的 Go 凭证。用户通过受限 SSH 终端录入已有凭证，校验订阅目录权限后保存。首次真实 Hermes 调用待验证。全量 `hermes doctor` 的待办为 API 凭证，运行时包诊断通过。局部 npm 依赖报告中等严重性提示，启用相应界面前复核上游修复。 [Hermes 提供商文档](https://hermesagent.com/docs/integrations/providers) |
 | 计划 | DSH、OpenCode Go、微信和备份 | 尚待部署或验收。Meta-Harness 待两个 Agent 各自稳定后再评估。 |
 
 ### 技术决策、风险与下一步
