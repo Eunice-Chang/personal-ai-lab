@@ -9,3 +9,13 @@
 7. **常见故障如何排查？** 主机名解析失败时，从 Tailnet 状态识别正确目标。服务器拒绝公钥时，先确认使用了正确的登录用户、已有客户端身份和该用户登记的公钥。容器启动后网络异常时，检查安装前后路由、NAT、转发策略与端口绑定。 [Docker 包过滤](https://docs.docker.com/engine/network/packet-filtering-firewalls/) · [Tailscale Netfilter](https://tailscale.com/docs/reference/netfilter-modes)
 8. **迁移时怎么做？** 在新主机建立管理身份并校验新主机密钥。通过部署档案重建进程和运行环境。再从独立的加密备份恢复 Agent 状态和工作区，并验证权限和业务链路。
 9. **值得亲手做的 LAB。** 在本机或获批后的测试环境中新建一个只监听回环的临时服务。用 SSH 隧道在自己电脑访问它，再观察直接访问与隧道访问对应的监听地址。实验后停止临时服务。
+
+## LAB · 验证专用账号
+
+专用账号是 Linux 普通账号。管理员把公钥登记在这个账号的登录配置中。Windows 上的 SSH 客户端用本机私钥签名，VPS 用已登记的公钥验证。验证成功后，VPS 以专用账号的身份运行命令。
+
+1. 在本机 PowerShell 用 `ssh-keygen -l -f` 查看公钥文件的指纹。`ED25519` 是密钥类型，`SHA256:` 开头的字段是公钥指纹。登记后对比两边的指纹即可核对是否使用了同一把公钥。
+2. 进入已通过公钥认证的 SSH 终端。在终端分别运行 `whoami` 和 `hostname`。前者回答「我现在是哪个账号」，后者回答「命令在哪台电脑上运行」。
+3. 输入 `exit` 退出 SSH，再执行一次 `hostname`。预先判断会显示哪台电脑的名字，然后用实际输出核对。
+
+迁移 VPS 时，在新主机建立普通账号，核对新主机的 SSH 主机密钥，再登记客户端公钥并完成同样的独立登录验证。 [Debian OpenSSH 手册](https://manpages.debian.org/bookworm/openssh-server/sshd.8.en.html)
