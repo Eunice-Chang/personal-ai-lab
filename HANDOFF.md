@@ -16,5 +16,5 @@
 
 1. **AUTO** 从本机私有巡检记录获取专用账号和已登记的 SSH 身份，以它们建立非交互 SSH。启用批处理并通过已知主机密钥确认目标，使用 `whoami`、`hostname` 和 `id` 核对账号与分组。需要管理员操作时使用原有通道，并按任务取得相应授权。
 2. **AUTO** 变更前刷新主机基线，核对用户、双栈规则、Serve/Funnel、磁盘、Swap 和监听。同时验证 Xray 真实代理、x-ui 面板、Cloudflared 端到端入口、Tailnet 和 SSH，记录可比的验证方法及结果。
-3. **AUTO** 核实 Hermes 官方支持的原生非 root 路径。需要 Compose 时，获批后按网络评估启动最小 Rootless 试点。逐项进行应用层复测并记录结果。
+3. **APPROVAL / AUTO** Hermes CLI 的安装入口和 APT 模拟已核验。提出安装 `git`、`xz-utils`、`libatomic1` 及必要依赖的变更集，先记录包和服务基线。获批后重跑模拟，确认范围，再从官方来源使用专用用户安装稳定版 CLI 和独立运行时。备份安装会修改的用户配置，记录新增路径与包。首次验收为版本、诊断和现有服务回归。模型调用、后台网关及微信后续单独验收。 [Hermes 安装文档](https://hermesagent.com/docs/getting-started/installation)
 4. **LAB / LEARN** 专用账号可用后，练习一次回环服务的 SSH 隧道访问。后续在备份密钥保管方案获批后演示隔离恢复，以数据和权限通过校验为验收条件。
