@@ -2,7 +2,7 @@
 
 ## 2026-12-16（北京时间）
 
-**当前阶段** Phase 1.2。22:26 专用普通账号及非交互 SSH 通道通过验收。
+**当前阶段** Phase 2 · Hermes CLI 安装验收通过。OpenCode Go 模型调用、后台 Gateway 和微信待部署或验证。Phase 1 的备份和恢复演练待安排。
 
 ### 已验证完成
 
@@ -24,17 +24,20 @@
 | 22:26 | 专用普通账号及公钥认证 | 已确认专用账号无 sudo 授权，属于自己的组，密码字段锁定。登记的 ED25519 公钥指纹与本机一致。另起 SSH 连接并禁用密码认证，验证实际账号及远端主机，退出码 `0`。原有管理员通道及其 SSH 有效配置通过复核。 |
 | 22:26 后 | 现有网络服务回归 | SSH、Tailscale 和 x-ui 单元处于运行状态，Xray 和 Cloudflared 进程仍运行。复测历史基线中的三个 Tailnet TCP 端口均可达，Serve/Funnel 映射与 21:58 快照一致。Xray 和 Cloudflared 的应用端到端验收待做。 |
 | 22:38 | Hermes 安装前检查 | 通过普通账号的非交互 SSH 完成。VPS 可访问 Hermes 官方安装入口和官方 GitHub 仓库，可用内存约 3.0 GiB，根盘可用约 35 GiB。`git`、`xz-utils` 和 `libatomic1` 尚未安装。按当前 APT 索引模拟安装这三项及必要依赖，结果为新增 11 个包，0 个升级，0 个移除。 |
+| 22:49 | Hermes 系统依赖 | 用户批准后通过管理员通道安装 `git`、`xz-utils`、`libatomic1` 及必要依赖。比对实际软件包清单，新增 11 个包，既有包版本及安装状态保持一致。SSH、Tailscale、x-ui、Xray 和 Cloudflared 通过存活检查，nftables 规则及 Serve/Funnel 配置的前后快照一致。 |
+| 22:57 | Hermes CLI 与独立运行时 | 以专用普通账号运行经过哈希核对的官方安装脚本，安装稳定版 `v1.0.5`（`e84079c39520`）。在登录 shell 中确认启动命令可用，验证 `--version`、`--help` 及 `hermes pm doctor`（退出码 `0`）。Hermes 使用独立 Python 3.14.9，系统 Python 仍为 3.11.2。 [官方版本](https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.5) |
+| 22:58 | 安装后回归 | SSH、Tailscale、x-ui 单元及 Xray、Cloudflared 进程通过存活检查，三个基线 Tailnet TCP 端口可达。监听列表和 Serve/Funnel 映射与基线一致。第一次文本比对误报了 Funnel 摘要条目的顺序变化，按配置内容复核通过。未发现 Hermes 后台 Gateway、用户服务或 cron 项。此时约有 3.0 GiB 可用内存和 32 GiB 可用磁盘，Hermes 用户数据及程序目录合计约 2.8 GiB。 |
 
 ### 失败、执行中和待人工授权
 
 | 状态 | 事项 | 验证依据或阻塞 |
 | --- | --- | --- |
 | 待人工授权 | 后续 Phase 1 服务器变更 | 持久化目录、软件和 Swap 变更尚待各自安排与批准。标准 Rootful Docker 安装会涉及潜在主机网络变更。 |
-| 待人工授权 | Hermes 最小部署 | 首次部署计划使用官方用户级 CLI 路径和独立运行时，初始范围为安装与本地 CLI 验证。模型调用和后台网关单独验收。 [Hermes 安装文档](https://hermesagent.com/docs/getting-started/installation) |
-| 计划 | Hermes、DSH、OpenCode Go、微信和备份 | 均未部署或完成验收。Meta-Harness 待两个 Agent 各自稳定后再评估。 |
+| 待配置 | OpenCode Go 及诊断 | 全量 `hermes doctor` 退出码为 `1`，其两项待办都是 API 凭证未配置。运行时包诊断已通过。局部 npm 依赖报告中等严重性提示，启用相应界面前复核上游修复。模型调用仍需使用已授权的实际 OpenCode Go 凭证验收。 [Hermes 提供商文档](https://hermesagent.com/docs/integrations/providers) |
+| 计划 | DSH、OpenCode Go、微信和备份 | 尚待部署或验收。Meta-Harness 待两个 Agent 各自稳定后再评估。 |
 
 ### 技术决策、风险与下一步
 
-- 已具备普通用户的非交互 SSH 通道。首次 Agent 部署优先核实官方支持的原生非 root 路径。需要 Compose 时再试点 Rootless Docker。该选择属于待验证的部署方案。 [Docker 网络评估](docs/docker-network-assessment.md)
+- 已采用官方用户级安装路径。安装器构建了随包提供的 TUI 和 Web 静态资源，首次验收只启用了 CLI。需要 Compose 时再试点 Rootless Docker。 [Docker 网络评估](docs/docker-network-assessment.md)
 - 两条现用 Funnel、Xray、x-ui、Tailscale、SSH 和 Cloudflared 都进入回归范围。现有证据只覆盖部分 TCP/TLS 链路。Cloudflared 的开机恢复和端到端健康、实际代理流量、上游防火墙与 IPv6 公网可达性仍需核对。
 - 日报可使用公开仓库默认分支中的本文件作为进度来源。服务器变更前重新核对资源和端口，准备回滚步骤与恢复通道。 [交接](HANDOFF.md)

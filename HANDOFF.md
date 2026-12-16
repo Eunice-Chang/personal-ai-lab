@@ -2,7 +2,7 @@
 
 ## 当前上下文
 
-截至 2026-12-16（北京时间），项目处于 Phase 1.2。21:58 完成 VPS 只读巡检，22:26 完成专用普通账号的公钥登记与独立非交互登录。该账号没有 sudo 授权，仅属于自己的组。原有管理员 SSH 通道和既有网络服务通过基础回归。已核实的事实与状态见 [PROGRESS.md](PROGRESS.md)。
+截至 2026-12-16（北京时间），项目处于 Phase 2。专用普通账号的非交互 SSH 已通过验收，Hermes CLI 稳定版 `v1.0.5` 已安装。版本、帮助、运行时包及原有网络服务均通过检查。全量诊断的待办是模型和工具凭证，后台 Gateway 尚待部署。已核实的事实见 [PROGRESS.md](PROGRESS.md)。
 
 | 位置 | 用途 |
 | --- | --- |
@@ -10,11 +10,12 @@
 | [docs/docker-network-assessment.md](docs/docker-network-assessment.md) | Docker 网络风险、保护范围和试点回滚框架。 |
 | [ROADMAP.md](ROADMAP.md) | 七阶段路线。 |
 | [learning/01-ssh-tailscale-docker.md](learning/01-ssh-tailscale-docker.md) | 本阶段学习和实验。 |
+| [learning/02-hermes-cli-and-processes.md](learning/02-hermes-cli-and-processes.md) | CLI 安装与进程的入门实验。 |
 | 操作电脑的私有临时目录 | 原始 SSH 巡检证据。通过当地会话核对退出码、结束标记和各检查段。归档时仅提取脱敏事实。 |
 
 ## 接手顺序
 
 1. **AUTO** 从本机私有巡检记录获取专用账号和已登记的 SSH 身份，以它们建立非交互 SSH。启用批处理并通过已知主机密钥确认目标，使用 `whoami`、`hostname` 和 `id` 核对账号与分组。需要管理员操作时使用原有通道，并按任务取得相应授权。
-2. **AUTO** 变更前刷新主机基线，核对用户、双栈规则、Serve/Funnel、磁盘、Swap 和监听。同时验证 Xray 真实代理、x-ui 面板、Cloudflared 端到端入口、Tailnet 和 SSH，记录可比的验证方法及结果。
-3. **APPROVAL / AUTO** Hermes CLI 的安装入口和 APT 模拟已核验。提出安装 `git`、`xz-utils`、`libatomic1` 及必要依赖的变更集，先记录包和服务基线。获批后重跑模拟，确认范围，再从官方来源使用专用用户安装稳定版 CLI 和独立运行时。备份安装会修改的用户配置，记录新增路径与包。首次验收为版本、诊断和现有服务回归。模型调用、后台网关及微信后续单独验收。 [Hermes 安装文档](https://hermesagent.com/docs/getting-started/installation)
-4. **LAB / LEARN** 专用账号可用后，练习一次回环服务的 SSH 隧道访问。后续在备份密钥保管方案获批后演示隔离恢复，以数据和权限通过校验为验收条件。
+2. **APPROVAL / AUTO** 核对 OpenCode Go 的账户及授权。通过私有终端或受控凭证渠道配置 Hermes 的 `opencode-go` 提供商。在普通账号下完成一次最小真实模型调用，记录模型、返回结果及耗时。 [Hermes 提供商文档](https://hermesagent.com/docs/integrations/providers)
+3. **AUTO** 安装的 Hermes 程序位于专用账号的默认数据目录，使用已验证的官方用户级安装路径。系统包清单、服务基线和用户 shell 文件备份保留在 VPS 的受限位置。之后启用 Gateway 前先重新采集基线，核对监听范围，继续验收 Xray、x-ui 和 Cloudflared 的应用端到端链路。 [Hermes 安装文档](https://hermesagent.com/docs/getting-started/installation)
+4. **LAB / LEARN** 用 `hermes --version` 查看版本，然后练习分辨 SSH 登录、CLI 进程与后台 Gateway。配置模型后再做一次最小问答。备份密钥保管方案获批后演示隔离恢复，以数据和权限通过校验为验收条件。
