@@ -1,0 +1,32 @@
+# 本地凭证和私有配置
+.env
+.env.*
+!.env.example
+*.env
+!*.env.example
+.ssh/
+*.key
+*.pem
+*.pfx
+*.p12
+*.ppk
+id_rsa*
+id_ed25519*
+credentials.*
+secrets/
+*.local
+*.local.*
+
+# 原始审计、运行状态和构建产物
+.private/
+audit-output/
+runtime/
+data/
+.state/
+backups/
+*.log
+*.db
+*.sqlite*
+node_modules/
+.venv/
+__pycache__/
