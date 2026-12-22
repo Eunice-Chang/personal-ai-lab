@@ -1,6 +1,6 @@
 # Personal AI Lab
 
-Personal AI Lab 是一个个人 LLM 应用工程实验室。本地通过 ChatGPT Work 和 Codex 协作，VPS 承担长期或资源密集的 Agent 任务。当前已完成 Hermes CLI 安装及 OpenCode Go 的真实模型调用验收。实际进度见 [PROGRESS.md](PROGRESS.md)，接手任务见 [HANDOFF.md](HANDOFF.md)。
+Personal AI Lab 是一个个人 LLM 应用工程实验室。本地通过 ChatGPT Work 和 Codex 协作，VPS 承担长期或资源密集的 Agent 任务。当前已完成 Hermes CLI、OpenCode Go 模型调用、后台 Gateway 和个人微信认证连接的验收。微信双向消息测试待确认。实际进度见 [PROGRESS.md](PROGRESS.md)，接手任务见 [HANDOFF.md](HANDOFF.md)。
 
 ## 目标架构
 
@@ -22,3 +22,4 @@ Personal AI Lab 是一个个人 LLM 应用工程实验室。本地通过 ChatGPT
 - [Docker 网络兼容性评估](docs/docker-network-assessment.md)
 - [从 SSH、Tailscale 到 Docker 的入门笔记](learning/01-ssh-tailscale-docker.md)
 - [从 Hermes CLI 理解安装、进程和服务](learning/02-hermes-cli-and-processes.md)
+- [从微信理解 Gateway 和后台服务](learning/03-hermes-gateway-and-weixin.md)

@@ -2,7 +2,7 @@
 
 ## 2026-12-22（北京时间）
 
-**当前阶段** Phase 2 · Hermes CLI 与 OpenCode Go 真实模型调用均已通过验收。默认模型已配置。后台消息 Gateway、微信、备份恢复和后续 Agent 待部署。
+**当前阶段** Phase 2 · Hermes CLI、OpenCode Go 模型调用、后台 Gateway 和个人微信认证连接已通过验收。微信双向消息测试待确认，备份恢复和后续 Agent 待部署。
 
 ### 已验证完成
 
@@ -14,12 +14,17 @@
 | 15:53 | 真实模型调用 | Hermes CLI 使用 `opencode-go` 和 `deepseek-v4.1-flash` 进行限轮次测试。实际响应为 `LAB_OK`，退出码 `0`，工具调用 0 次。Hermes 报告输入 603、输出 3、合计 606 tokens，耗时约 22.4 秒。 |
 | 15:54 | 默认模型持久化 | 备份 Hermes 用户配置，通过 `hermes config set` 保存提供商 `opencode-go` 和默认模型 `deepseek-v4.1-flash`。用独立 `config get` 读取并确认两项值。配置文件与凭证文件均为 `0600`。 |
 | 15:54–15:56 | 安装范围与服务回归 | SSH、Tailscale、x-ui 单元及 Xray、Cloudflared 进程通过检查，三个基线 Tailnet TCP 端口可达，Serve/Funnel 映射与既往基线一致，候选 AI 端口范围没有新增监听。单次 CLI 调用自动启动了一个临时 Gateway 进程，验证其身份和无活动本地连接、无启用定时任务后将其停止；终态确认无 Gateway 进程，未设置持久服务。可用内存恢复约 3.0 GiB。 |
+| 16:23 | 用户级 Gateway 常驻前提 | 用户明确批准启用 systemd Linger。普通账号自行启用时系统拒绝，通过现有管理员 SSH 通道完成 `loginctl enable-linger`，核对原值和新值 `yes`。 |
+| 16:25 | 个人微信认证与权限 | 使用已安装的 Nous Research 官方 Weixin 插件 `v2.0.3`，用户在私有 SSH 窗口完成腾讯 iLink 二维码授权。验证受限凭证保存，唯一允许的私聊账号与扫码返回身份一致，群聊关闭。初始消息入口限定为纯对话，已通过实际工具列表解析确认工具数为 0。 |
+| 16:27 | 后台 Gateway | 通过官方安装命令创建用户级 systemd 服务，确认 `enabled`、`active/running`，运行 UID 为专用普通账号，Linger 为 `yes`。Gateway 状态为 `running`，Weixin 平台状态为 `connected`。没有重启服务器，实际重启恢复待演练。 |
+| 16:29 | 常驻后的资源及网络回归 | 用户级 Gateway 在独立 SSH 检查中保持运行，重启计数 0，服务占用约 410 MiB 内存。可用内存约 2.6 GiB，可用磁盘约 32 GiB。Gateway 的监听仅在回环；候选 AI 端口段没有新增监听，Serve/Funnel 与变更前一致，原有服务存活及三个基线 Tailnet TCP 端口均通过复测。 |
 
 ### 尚未完成
 
 | 状态 | 事项 | 后续验收 |
 | --- | --- | --- |
-| 计划 / 待人工授权 | 后台 Gateway、私有远程访问和微信 | 核对官方启动模式、监听范围及资源，然后单独授权常驻和微信登录配置。 |
+| 执行中 / 待用户测试 | 微信双向消息 | 服务端已确认认证成功且平台连接。等待用户从授权微信聊天中发送指定测试消息，核对模型回复及手机端接收结果。 |
+| 计划 | Gateway 开机恢复与私有管理入口 | 已启用用户级服务和 Linger。实际重启恢复及其他管理界面的接入仍待安排。 |
 | 计划 | Hermes Memory、Skills、定时和 SubAgent | 分别做小规模实测，依据模型用量和 VPS 资源决定后续设置。 |
 | 计划 / 待人工授权 | 基础设施、备份与恢复 | 建立持久化和加密异地备份的恢复方案。此前 Phase 1 的 Swap、Docker 及备份恢复仍待安排。 |
 | 计划 | DSH 和跨 Agent 协作 | 继续按照 [ROADMAP.md](ROADMAP.md) 执行。 |
@@ -28,7 +33,9 @@
 
 - 已采用 Hermes 原生 `opencode-go` 提供商，并以验证通过的模型作为默认选择。后续用受控任务验证工具调用、记忆和后台运行。 [Hermes 提供商文档](https://hermesagent.com/docs/integrations/providers) · [OpenCode Hermes 接入文档](https://opencode.ai/docs/console/harnesses/hermes/)
 - 基础回归覆盖进程、TCP 连通性和转发映射。现有代理与 Cloudflared 的应用端到端健康和开机恢复机制仍需单独验证。
-- 下一步先核实后台 Gateway 的官方配置和私有访问方案，提交所需授权后再启用与接入微信。详细顺序见 [HANDOFF.md](HANDOFF.md)。
+- 微信采用唯一账号私聊白名单、禁用群聊及初始纯对话。配置空工具列表时发现当前版本仍恢复移动设备工具，因此额外停用 Hermes 的移动设备工具集，复核微信实际工具数为 0。后续按具体任务选择所需工具。 [Hermes 微信指南](https://hermesagent.com/docs/user-guide/messaging/weixin) · [官方插件](https://hermesagent.com/marketplace/weixin)
+- Gateway 采用普通账号用户级 systemd 服务。安装程序此前记录了暂缓 Gateway 的选择，因此第一次 `--if-missing` 跳过服务，改用用户已批准的显式安装方式完成。本次官方开发环境检查还准备了额外的测试环境及 `just` 工具，后续扫码使用了已安装的应用运行时。 [Gateway 服务管理](https://hermesagent.com/docs/user-guide/messaging)
+- 下一步完成微信双向消息验收，再安排 Hermes Memory、Skills、定时和 SubAgent 的小规模实测。详细顺序见 [HANDOFF.md](HANDOFF.md)。
 
 ## 2026-12-16（北京时间）
 
