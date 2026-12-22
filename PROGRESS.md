@@ -20,12 +20,14 @@
 | 16:29 | 常驻后的资源及网络回归 | 用户级 Gateway 在独立 SSH 检查中保持运行，重启计数 0，服务占用约 410 MiB 内存。可用内存约 2.6 GiB，可用磁盘约 32 GiB。Gateway 的监听仅在回环；候选 AI 端口段没有新增监听，Serve/Funnel 与变更前一致，原有服务存活及三个基线 Tailnet TCP 端口均通过复测。 |
 | 16:35 | 个人微信双向问答 | 用户在微信发送指定测试消息并明确确认收到 `WX_LAB_OK`。服务器在 Weixin 会话中核对到入站和机器人回复，回复时间 16:35:26，模型 `deepseek-v4.1-flash`、提供商 `opencode-go`，1 次 API 调用，工具调用 0 次。Hermes 报告输入 535、输出 7 tokens。手机端确认与服务器会话记录一致。 |
 | 16:38 | 微信验收后的回归 | 用户级 Gateway 保持 `enabled`、`active/running`，Weixin 为 `connected`，Linger 为 `yes`，重启计数 0，监听仍仅在回环。原有 SSH、Tailscale、x-ui、Xray、Cloudflared 存活及三个基线 Tailnet TCP 端口可达，Serve/Funnel 与变更前一致。此时约有 2.5 GiB 可用内存及 32 GiB 可用磁盘。 |
+| 17:41 | 微信工具调用异常的只读复核 | 从相关 Weixin 会话记录确认，DeepSeek 回复包含原始 DSML 工具调用标记，助手结束原因为 `stop`，结构化工具调用、终端执行结果和工具角色消息均为 0。当前微信入口为纯对话模式。没有发生实际工具执行，工具调用能力及模型输出兼容性需要单独验收。 [DeepSeek V4.1 工具调用编码](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/encoding/README.md) |
 
 ### 尚未完成
 
 | 状态 | 事项 | 后续验收 |
 | --- | --- | --- |
 | 待配置 | 微信 Home Channel | 普通问答已通过验收。Home Channel 是后续定时任务和主动消息的默认收件会话，本轮检查时尚未设置。用户可以在已授权的私聊中发 `/sethome` 进行配置，再核对目标归属。 [Hermes 微信指南](https://hermesagent.com/docs/user-guide/messaging/weixin) · [定时任务文档](https://hermesagent.com/docs/user-guide/features/cron) |
+| 待专项验收 | 微信只读工具与输出兼容性 | 先明确只读查询工具和准入范围，再用小规模外部查询验证模型发出的结构化调用、实际工具结果及正常自然语言回复。现有微信工具权限维持初始配置。 |
 | 计划 | Gateway 开机恢复与私有管理入口 | 已启用用户级服务和 Linger。实际重启恢复及其他管理界面的接入仍待安排。 |
 | 计划 | Hermes Memory、Skills、定时和 SubAgent | 分别做小规模实测，依据模型用量和 VPS 资源决定后续设置。 |
 | 计划 / 待人工授权 | 基础设施、备份与恢复 | 建立持久化和加密异地备份的恢复方案。此前 Phase 1 的 Swap、Docker 及备份恢复仍待安排。 |

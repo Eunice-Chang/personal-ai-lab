@@ -15,3 +15,7 @@
 ## Home Channel
 
 Home Channel 指定定时任务结果和主动消息的默认收件会话。普通问答已有自己的回复会话。把当前已授权的微信私聊设为默认会话时，可以发送 `/sethome`。主动任务仍需要单独配置，使用微信投递时还应验证消息实际收到。 [Hermes 定时任务文档](https://hermesagent.com/docs/user-guide/features/cron) · [Weixin 插件说明](https://hermesagent.com/marketplace/weixin)
+
+## 识别工具调用与普通模型回复
+
+DeepSeek V4.1 使用 DSML 格式表达工具调用。正常调用需要模型服务和 Hermes 对接层把请求解析成结构化工具调用，Hermes 执行已授权工具后，再把结果交给模型组织答案。若用户收到带有 DSML 标记的原始文本，需要检查结构化调用和工具结果记录。本阶段的一次微信回复经服务器复核，原始标记存在，但没有工具执行记录。 [DeepSeek 官方编码说明](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/encoding/README.md)
