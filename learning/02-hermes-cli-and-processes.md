@@ -12,4 +12,10 @@
 
 在已登录 VPS 专用普通账号的窗口运行 `hermes --version`。等它打印版本并回到提示符后，判断这次进程是否仍在运行。然后运行 `command -v hermes`，看看系统从哪个位置找到了启动命令。
 
-下一个实验是在配置 OpenCode Go 后发起一次最小请求。到那时，本机 Windows 发出 SSH 命令，VPS 执行 Hermes，模型服务返回回答。
+## 模型调用实验
+
+2026-12-22 已通过真实请求验收。本机 Windows 发出 SSH 命令，VPS 执行 Hermes，OpenCode Go 向 `deepseek-v4.1-flash` 路由请求并返回 `LAB_OK`。Hermes 报告输入 603 tokens、输出 3 tokens，共 606 tokens，约 22.4 秒，工具调用为 0。一次简短提问也可能带上 Agent 的系统指令，因此输入 tokens 包含 Agent 发送的上下文。 [验收记录](../PROGRESS.md)
+
+API Key 表示程序的访问授权，模型服务检查它后决定是否接受请求。这里的凭证保存在专用账号的受限配置文件内。迁移时需要从经授权的私有备份恢复或重新授权。 [OpenCode Hermes 接入说明](https://opencode.ai/docs/console/harnesses/hermes/)
+
+下一次实验可用相同默认模型完成一次带工具的简单任务，观察模型提出调用、Hermes 执行工具及最终回答的三个环节。
