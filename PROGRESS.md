@@ -2,7 +2,7 @@
 
 ## 2026-12-23（北京时间）
 
-**当前阶段** Phase 2 · 微信只读工具专项修复。本地工具开发与查询测试已通过，VPS 接入和微信端到端验收待恢复 SSH 通道后进行。
+**当前阶段** Phase 2 · 微信只读工具专项修复。备用 SSH 通道、VPS 工具部署、Hermes 真实结构化调用及微信入口工具权限均已通过验证，手机端到端查询待验收。
 
 | 时间 | 状态 | 事项及验证依据 |
 | --- | --- | --- |
@@ -10,9 +10,16 @@
 | 15:26 | 已验证完成（本地） | [GitHub 公开仓库只读 MCP 工具](integrations/mcp/README.md) 完成，Python 标准库实现。4 项本地自动测试通过，覆盖 MCP stdio 握手、单个只读工具、固定 HTTPS 请求、结果范围与错误处理。 |
 | 15:26–15:27 | 已验证完成（本地） | 首次直接请求 GitHub API 返回 HTTP 403，工具按预期返回错误；另行确认 API 可达后重新人工验证，真实主题查询返回 3 项公开仓库及 Star 数与 GitHub 链接。 |
 | 15:31 后 | 已确认连接故障 | Windows Tailscale 服务运行中，客户端无法同步协调服务器。经只读网络诊断，直接访问官方机器接口时返回 URL 过滤 HTML 页面，无法解析成 Tailscale 所需数据，DERP 映射获取也失败。本机已有代理的测试响应不稳定。用户当前无法切换网络，并选择暂不修改服务配置。 |
-| 待继续 | 待验收 | 按接入计划将工具部署至 Hermes 普通账号，核对微信实际工具范围。先用现有默认模型执行真实结构化工具调用，再由手机完成端到端测试。当前尚未证明原始 DSML 回复问题已修复。 |
+| 15:50 | 已验证完成 | 用户授权尝试公网 SSH。当前网络中的公网 IPv4 直连被重置，已有本机代理通过 HTTP CONNECT 建立公网 SSH 通道。使用此前已登记的公钥身份及固定主机密钥校验，确认目标主机和专用普通账号，SSH 退出码 `0`。 |
+| 15:50–15:53 | 已验证完成 | 部署前基线：约 2.5 GiB 可用内存、32 GiB 可用磁盘、Swap 未使用；Gateway 运行、微信已连接、活动 Agent 为 0。SSH、Tailscale、x-ui 单元正常，Xray 和 Cloudflared 进程存在，AI 候选端口段无监听。最初按精确进程名查询漏计 Xray，经进程名复核确认实际存在。 |
+| 15:53 | 已验证完成 | 将只读 GitHub MCP 脚本部署到专用用户目录，文件哈希与本地一致。用 VPS 系统 Python 通过 MCP stdio 握手，并进行真实 GitHub 查询，返回 3 项公开仓库。 |
+| 15:54 | 已验证完成 | 备份 Hermes 私有用户配置并比对内容，备份及配置权限 `0600`。用官方 CLI 增加 `github_public` MCP 服务及微信的 `mcp-github_public` 工具集，独立读取复核通过。Gateway 未重启。 |
+| 15:54–15:55 | 已验证完成 | Hermes CLI 使用现有 `opencode-go` 和 `deepseek-v4.1-flash` 进行实际查询，退出码 `0`。事件流包含 `tool_search`、`tool_describe` 和 `mcp__github_public__search_public_repositories` 共 3 次结构化调用及 3 次成功结果。最终答复的 3 个 GitHub 链接来自真实工具响应，未出现 DSML 标记。Hermes 报告输入 12613、输出 342、合计 12955 tokens，其中缓存读 9472。 |
+| 15:55 | 已验证完成 | Gateway 保持同一进程、`active/running`、微信 `connected`，重启计数 0。SSH、Tailscale、x-ui 单元及 Xray、Cloudflared 进程通过回归，Serve/Funnel 映射哈希与本轮基线一致，AI 候选端口段未新增监听。可用内存约 2.5 GiB。 |
+| 15:57 | 已验证完成 | `hermes tools list --platform weixin` 复核所有内置和插件工具集均禁用，MCP 服务 `github_public` 启用。 |
+| 待手机确认 | 待验收 | 已请求用户在微信新会话发出小规模 GitHub 查询。须核对手机答复及 Weixin 会话的实际结构化调用、查询结果与最终链接，方可标记微信异常修复完成。 |
 
-**风险与下一步** 微信曾处于纯对话模式，增加的工具仅提供固定的公开 GitHub 搜索。现有 Gateway、微信和网络服务的状态以此前采集时间为准。恢复 SSH 后重查基线，备份私有用户配置，实测 MCP 热加载及必要的模型兼容性；如果必须中断现有 Gateway，先取得批准。 [接入计划](integrations/mcp/README.md)
+**风险与下一步** 现有本机代理提供临时公网 SSH 备用通道，仍需网络连通性；本次无 Tailscale、SSH、防火墙或其他代理配置变更。新增微信工具能力限于公开 GitHub 搜索。当前版本 MCP 日志提示 `connect_timeout` 已弃用，已接受配置并通过本轮调用，后续配置更新采用内部默认连接超时。微信手机任务和原有代理服务完整应用链路仍待验收。 [接入计划](integrations/mcp/README.md)
 
 ## 2026-12-22（北京时间）
 

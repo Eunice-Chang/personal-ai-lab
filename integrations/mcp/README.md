@@ -10,9 +10,9 @@
 
 在项目根目录执行 `python -m unittest discover -s tests -v`，检查 MCP 握手、工具列表、固定查询地址、结果限制、越权参数拒绝及 HTTP 失败行为。真实 GitHub 查询和 Hermes 调用需要网络，分别记录实测结果。
 
-## Hermes 接入计划
+## Hermes 接入方法与验收
 
-以下是配置模板，当前尚待 VPS 实际验证。脚本部署到专用用户可写的应用目录，使用已验证的 Python 绝对路径替换下面的示例路径。仅向微信入口开放该工具所属的工具集，并保留现有微信授权和移动设备工具限制。
+以下是配置模板，已在 VPS 的 Hermes `v1.0.5` 验证。脚本部署到专用用户可写的应用目录，使用已验证的 Python 绝对路径替换下面的示例路径。微信入口仅开放该工具所属的工具集，并保留现有微信授权和移动设备工具限制。
 
 ```yaml
 mcp_servers:
@@ -21,7 +21,6 @@ mcp_servers:
     args:
       - /path/to/private-user-app-directory/github_public_search.py
     timeout: 20
-    connect_timeout: 10
     idle_timeout_seconds: 120
 
 platform_toolsets:
@@ -35,6 +34,8 @@ platform_toolsets:
 4. 使用默认模型通过 Hermes 执行限轮次小规模查询。检查结构化工具调用、真实工具结果和含来源链接的自然语言回复。如继续出现 DSML 文本，单独验证 OpenCode Go 的工具调用兼容性及其他可用模型。
 5. 用户通过微信发出小规模查询，核对手机回复和服务器会话中实际的结构化调用与工具结果。复查资源、连接状态及既有服务。
 6. 如果配置或验收失败，将私有配置恢复至变更前备份，按实际热加载能力核对恢复后的微信工具权限。保留失败证据的脱敏摘要。
+
+2026-12-23 已验证 VPS 真实查询、Hermes 默认模型结构化调用、Gateway 热加载及微信有效工具列表。手机端到端任务尚待验收。本次安装版本接受 `connect_timeout: 10`，但日志提示该字段已弃用，所以后续部署模板采用内部默认值。实际时间和证据见 [PROGRESS.md](../../PROGRESS.md)。
 
 ## 官方资料
 
