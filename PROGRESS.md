@@ -2,7 +2,7 @@
 
 ## 2026-12-23（北京时间）
 
-**当前阶段** Phase 2 · 微信只读工具专项修复。备用 SSH 通道、VPS 工具部署、Hermes 真实结构化调用及微信入口工具权限均已通过验证，手机端到端查询待验收。
+**当前阶段** Phase 2 · 微信 GitHub 只读查询专项验收已通过。备用 SSH、VPS 工具部署、Hermes 真实结构化调用、微信手机端到端查询及服务回归均已验证。
 
 | 时间 | 状态 | 事项及验证依据 |
 | --- | --- | --- |
@@ -17,9 +17,10 @@
 | 15:54–15:55 | 已验证完成 | Hermes CLI 使用现有 `opencode-go` 和 `deepseek-v4.1-flash` 进行实际查询，退出码 `0`。事件流包含 `tool_search`、`tool_describe` 和 `mcp__github_public__search_public_repositories` 共 3 次结构化调用及 3 次成功结果。最终答复的 3 个 GitHub 链接来自真实工具响应，未出现 DSML 标记。Hermes 报告输入 12613、输出 342、合计 12955 tokens，其中缓存读 9472。 |
 | 15:55 | 已验证完成 | Gateway 保持同一进程、`active/running`、微信 `connected`，重启计数 0。SSH、Tailscale、x-ui 单元及 Xray、Cloudflared 进程通过回归，Serve/Funnel 映射哈希与本轮基线一致，AI 候选端口段未新增监听。可用内存约 2.5 GiB。 |
 | 15:57 | 已验证完成 | `hermes tools list --platform weixin` 复核所有内置和插件工具集均禁用，MCP 服务 `github_public` 启用。 |
-| 待手机确认 | 待验收 | 已请求用户在微信新会话发出小规模 GitHub 查询。须核对手机答复及 Weixin 会话的实际结构化调用、查询结果与最终链接，方可标记微信异常修复完成。 |
+| 16:03（16:25–16:27 复核） | 已验收 | 用户在微信发出真实仓库查询并确认收到正常推荐。服务器 Weixin 会话记录的入站时间为 16:03:01，最终回复为 16:03:17。使用 `opencode-go` 和 `deepseek-v4.1-flash`，共 4 次结构化调用，分别为 1 次工具描述和 3 次 GitHub MCP 搜索，均有对应工具结果，3 次搜索的调用及返回 ID 完全匹配。真实 GitHub REST API 查询共返回 30 个不同的公开仓库。最终回复中的 3 个 GitHub 链接及其 Star 数均与工具结果精确一致，结束原因 `stop`，无原始 DSML 标记。此会话记录 3 次模型 API 请求、输入 7007、输出 834 tokens，缓存读 6144。 |
+| 16:27 | 已验证完成 | 验收后 Gateway 仍为 `enabled`、`active/running`，Weixin `connected`、Linger `yes`，重启计数 0、活动 Agent 为 0。Gateway 单个 TCP 监听位于回环，AI 候选端口段仍无监听，配置权限 `0600`。SSH、Tailscale、x-ui 单元正常，Xray 和 Cloudflared 进程存在，Serve/Funnel 映射与本轮基线一致。可用内存约 2.5 GiB、磁盘 32 GiB、Swap 未使用。 |
 
-**风险与下一步** 现有本机代理提供临时公网 SSH 备用通道，仍需网络连通性；本次无 Tailscale、SSH、防火墙或其他代理配置变更。新增微信工具能力限于公开 GitHub 搜索。当前版本 MCP 日志提示 `connect_timeout` 已弃用，已接受配置并通过本轮调用，后续配置更新采用内部默认连接超时。微信手机任务和原有代理服务完整应用链路仍待验收。 [接入计划](integrations/mcp/README.md)
+**验收结论与下一步** 微信 GitHub 公开仓库搜索任务从手机入站、实际外部工具执行到结果回复均通过验收。现有本机代理提供临时公网 SSH 备用通道，仍需网络连通性。本次验收仅执行只读检查。微信工具能力限于公开 GitHub 搜索，其他任务能力按实际需求独立验证。后续安排 Hermes Memory、Skills、定时任务、SubAgent 的小规模测试；主动消息投递前核对 Home Channel，原有代理服务的完整应用链路和开机恢复仍待验收。MCP 的 `connect_timeout` 已弃用，当前配置有效，后续配置更新时采用内部默认连接超时。 [接入与验收](integrations/mcp/README.md)
 
 ## 2026-12-22（北京时间）
 

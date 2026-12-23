@@ -26,4 +26,4 @@ MCP（Model Context Protocol）规定了 Agent 如何发现工具、提交工具
 
 已开发、部署并测试 [GitHub 公开仓库搜索工具](../integrations/mcp/README.md)，它只访问一个公开搜索入口，无需 GitHub 凭证。使用 stdio 时，Hermes 通过子进程的标准输入和标准输出交换消息，无需额外的宿主机监听端口。实际 Hermes CLI 模型调用先发现、描述工具，再调用 GitHub 搜索，取得结果后生成了带真实链接的回复。迁移时可将工具源文件、依赖说明和配置模板一起迁移，再验证新的 Python 路径和网络访问。
 
-**LAB（待手机端验收）** 在微信新会话发一条需要实时结果的仓库搜索请求，确认机器人返回真实链接及 Star 数。查看 Hermes 会话里是否同时存在模型结构化调用、工具结果与最终回复。若 API 报错，核对网络、工具返回的 HTTP 状态；若没有结构化调用，检查工具列表和模型兼容性。 [MCP 规范](https://modelcontextprotocol.io/specification/2025-11-25)
+**LAB（已通过手机端验收）** 本次用户在微信新会话发出需要实时结果的仓库搜索请求，确认机器人返回正常推荐。服务器同时记录 3 次实际搜索、30 个仓库结果及最终自然语言回复，3 个推荐项目的链接和 Star 数精确匹配。若 API 报错，核对网络、工具返回的 HTTP 状态；若没有结构化调用，检查工具列表和模型兼容性。 [MCP 规范](https://modelcontextprotocol.io/specification/2025-11-25)
