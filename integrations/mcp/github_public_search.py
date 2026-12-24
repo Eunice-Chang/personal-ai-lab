@@ -126,7 +126,7 @@ def dispatch(message):
     raise NotImplementedError
 
 
-def serve():
+def serve(handler=dispatch):
     for line in sys.stdin.buffer:
         request_id = None
         try:
@@ -137,7 +137,7 @@ def serve():
                 # MCP notifications do not receive a response.
                 continue
             request_id = message["id"]
-            response = {"result": dispatch(message)}
+            response = {"result": handler(message)}
         except json.JSONDecodeError:
             response = {"error": {"code": -32700, "message": "Parse error"}}
         except (AttributeError, TypeError):
