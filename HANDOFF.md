@@ -2,12 +2,13 @@
 
 ## 当前上下文
 
-截至 2026-12-24（北京时间），项目处于 Phase 2，Hermes CLI `v1.0.5`、OpenCode Go 模型 `deepseek-v4.1-flash`、普通账号的常驻 Gateway、个人微信双向问答、微信 GitHub 查询、Home Channel 和 Memory、Skills、一次性脚本型 Cron、SubAgent 专项均已验收。微信仅授权扫码归属账号私聊，群聊关闭，实际工具范围限于 GitHub 公开只读 MCP。Home Channel 与唯一授权私聊一致，一次性 Cron 执行账本确认成功投递，完成后自动禁用。现有本机代理经 HTTP CONNECT 建立的公网 SSH 备用通道已再次验证。开机恢复、代理服务完整应用链路、加密备份恢复及模型型定时任务专项仍待安排。证据与时间见 [PROGRESS.md](PROGRESS.md)。
+截至 2026-12-24（北京时间），项目处于 Phase 2。Hermes CLI `v1.0.5`、OpenCode Go 模型 `deepseek-v4.1-flash`、常驻 Gateway、个人微信双向问答、微信 GitHub 查询、Home Channel、Memory、Skills、Cron 与 SubAgent 专项均有实际验收记录。微信仅授权扫码归属账号私聊，群聊关闭，目前开放公开网页查询与 GitHub 公开只读 MCP。网页搜索和抓取通过 CLI 实测，已配置到微信，待手机任务确认。已在空闲时按用户批准重启一次 Gateway，启用忙碌时自动排队，微信已重新连接，两条消息的实际排队顺序待手机验证。一次性脚本及模型任务均有服务端成功投递证据，完成后自动禁用。通过公网 SSH 备用通道复查了现有代理服务。开机恢复、长任务恢复、代理服务完整应用链路和加密备份恢复仍待安排。证据与时间见 [PROGRESS.md](PROGRESS.md)。
 
 | 位置 | 用途 |
 | --- | --- |
 | [PROGRESS.md](PROGRESS.md) | 已验证的时间、证据、阻塞和验收状态。 |
 | [docs/docker-network-assessment.md](docs/docker-network-assessment.md) | Docker 网络风险、保护范围和试点回滚框架。 |
+| [docs/wechat-task-workflow.md](docs/wechat-task-workflow.md) | 微信任务入口、VPS 执行、分批工具权限与验收计划。 |
 | [ROADMAP.md](ROADMAP.md) | 七阶段路线。 |
 | [learning/01-ssh-tailscale-docker.md](learning/01-ssh-tailscale-docker.md) | 本阶段学习和实验。 |
 | [learning/02-hermes-cli-and-processes.md](learning/02-hermes-cli-and-processes.md) | CLI 安装与进程的入门实验。 |
@@ -22,6 +23,6 @@
 
 1. **AUTO / APPROVAL** 本机网络当前对 Tailscale 协调服务器的机器接口返回 URL 过滤页面，用户暂无法切换网络且未批准本机服务配置变更。用户另行批准公网 SSH。公网直连被重置，已有本机代理经 HTTP CONNECT 可建立到原 VPS 的 SSH 通道。私有临时目录保留了本轮连接辅助脚本和既有巡检记录。使用专用账号和已登记的 SSH 身份、批处理和已知主机密钥校验，核对目标与权限。需要管理员操作时使用原有通道并取得相应授权。
 2. **AUTO** 已验证 `opencode-go` 的默认模型配置及真实回复。后续使用现有受限凭证，无需用户重复录入。对模型请求保留小规模测试和用量记录，项目档案仅记录脱敏结果。 [OpenCode Hermes 接入文档](https://opencode.ai/docs/console/harnesses/hermes/)
-3. **AUTO / LAB** 微信双向问答与 [GitHub 只读查询](integrations/mcp/README.md) 已验收。Home Channel 配置与唯一授权私聊匹配，脚本型 Cron 已验证服务端真实投递。下一步如安排主动消息或模型型定时任务，核对任务范围、送达及模型用量，保留现有微信最小工具权限。后台服务使用 `systemctl --user status hermes-gateway.service` 和平台运行状态检查。 [Hermes 微信文档](https://hermesagent.com/docs/user-guide/messaging/weixin)
-4. **AUTO / LAB** Memory、Skills、Cron 与 SubAgent 已完成小规模专项。保留真实项目记忆和公共 Skill 的源文件。原生记忆、会话、任务账本和测试产物位于专用用户私有运行目录。四项实际模型与资源数据见 [PROGRESS.md](PROGRESS.md)。
+3. **AUTO / LAB** 微信双向问答与 [GitHub 只读查询](integrations/mcp/README.md) 已验收。Home Channel 配置与唯一授权私聊匹配，脚本型和模型型 Cron 已验证服务端真实投递。接手后先核对用户从手机发起的网页测试，以及在任务未完成时发出第二条消息的排队顺序。后台服务使用 `systemctl --user status hermes-gateway.service`、实时工作状态及平台连接记录检查。 [Hermes 微信文档](https://hermesagent.com/docs/user-guide/messaging/weixin)
+4. **AUTO / LAB** Memory、Skills、Cron 与 SubAgent 已完成小规模专项。保留原生记忆、会话、任务账本和测试产物于专用用户私有目录。普通账号 Bubblewrap 隔离原型已通过。根据 [微信任务工作流](docs/wechat-task-workflow.md) 接入适当限额并验证文件上传与 PDF、GitHub 官方 MCP 和媒体能力。通用终端及文件工具尚未向微信开放。用量与实测资源见 [PROGRESS.md](PROGRESS.md)。
 5. **AUTO / APPROVAL** 继续 Phase 1 遗留的持久化与加密备份恢复准备并独立部署 Phase 3 DeepSeek Harness。先核实最新官方安装、OpenCode Go 兼容性、启动模式、资源与端口，形成可回滚的计划。高风险变更、服务中断和实际开机恢复演练按规则取得批准。继续验证 Xray、x-ui 与 Cloudflared 的应用端到端链路。

@@ -6,7 +6,7 @@ Personal AI Lab 是一个个人 LLM 应用工程实验室。本地通过 ChatGPT
 
 | 层 | 设计 |
 | --- | --- |
-| 入口 | 本地 ChatGPT Work 和 Codex。已接入带用户授权和操作限制的个人微信。 |
+| 入口 | 本地 ChatGPT Work 和 Codex。个人微信经过授权，可在 VPS 上使用公开查询和任务回传。 |
 | Agent | 优先独立部署 Hermes 和 DeepSeek Harness。各自保存原生状态、会话和记忆，按任务选择 Agent。 |
 | 模型 | OpenCode Go 作为首个候选供应商。使用各 Agent 官方支持的配置验证兼容性。 |
 | 项目协作 | 共享项目文件、公共 Skill 源文件、任务进度、交接和成果。接口包括 CLI、ACP、MCP 或 API，按实测选用。 |
@@ -25,3 +25,4 @@ Personal AI Lab 是一个个人 LLM 应用工程实验室。本地通过 ChatGPT
 - [从微信理解 Gateway 和后台服务](learning/03-hermes-gateway-and-weixin.md)
 - [Hermes Memory、Skills、Cron 与 SubAgent](learning/04-hermes-memory-skills-cron-subagent.md)
 - [Personal AI Lab 状态摘要 Skill](skills/personal-ai-lab-status-summary/SKILL.md)
+- [微信到 VPS 的任务工作流](docs/wechat-task-workflow.md)
