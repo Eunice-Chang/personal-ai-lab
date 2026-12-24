@@ -1,12 +1,12 @@
 # Personal AI Lab
 
-Personal AI Lab 是一个个人 LLM 应用工程实验室。本地通过 ChatGPT Work 和 Codex 协作，VPS 承担长期或资源密集的 Agent 任务。当前已完成 Hermes CLI、OpenCode Go 模型调用、后台 Gateway 和个人微信双向问答验收。实际进度见 [PROGRESS.md](PROGRESS.md)，接手任务见 [HANDOFF.md](HANDOFF.md)。
+Personal AI Lab 是一个个人 LLM 应用工程实验室。本地通过 ChatGPT Work 和 Codex 协作，VPS 承担长期或资源密集的 Agent 任务。当前已完成 Hermes CLI、OpenCode Go 模型调用、后台 Gateway、个人微信双向问答、GitHub 只读搜索、Memory、Skills、一次性脚本型 Cron 和 SubAgent 专项验收。实际进度见 [PROGRESS.md](PROGRESS.md)，接手任务见 [HANDOFF.md](HANDOFF.md)。
 
 ## 目标架构
 
 | 层 | 设计 |
 | --- | --- |
-| 入口 | 本地 ChatGPT Work 和 Codex。计划接入带用户授权和操作限制的个人微信。 |
+| 入口 | 本地 ChatGPT Work 和 Codex。已接入带用户授权和操作限制的个人微信。 |
 | Agent | 优先独立部署 Hermes 和 DeepSeek Harness。各自保存原生状态、会话和记忆，按任务选择 Agent。 |
 | 模型 | OpenCode Go 作为首个候选供应商。使用各 Agent 官方支持的配置验证兼容性。 |
 | 项目协作 | 共享项目文件、公共 Skill 源文件、任务进度、交接和成果。接口包括 CLI、ACP、MCP 或 API，按实测选用。 |
@@ -23,3 +23,5 @@ Personal AI Lab 是一个个人 LLM 应用工程实验室。本地通过 ChatGPT
 - [从 SSH、Tailscale 到 Docker 的入门笔记](learning/01-ssh-tailscale-docker.md)
 - [从 Hermes CLI 理解安装、进程和服务](learning/02-hermes-cli-and-processes.md)
 - [从微信理解 Gateway 和后台服务](learning/03-hermes-gateway-and-weixin.md)
+- [Hermes Memory、Skills、Cron 与 SubAgent](learning/04-hermes-memory-skills-cron-subagent.md)
+- [Personal AI Lab 状态摘要 Skill](skills/personal-ai-lab-status-summary/SKILL.md)
