@@ -22,6 +22,10 @@
 | [tests/test_github_public_search.py](tests/test_github_public_search.py) | 查询工具的类型、权限及 MCP 握手测试。 |
 | 操作电脑的私有临时目录 | 原始 SSH 巡检证据。通过当地会话核对退出码、结束标记和各检查段。归档时仅提取脱敏事实。 |
 
+## 最新交接
+
+已部署 [微信文件与编程技能](skills/weixin-office-code/SKILL.md)。新会话按需验证真实附件生成和收件。回归脚本 tests/devlab_office_smoke.py 仅在已安装 DevLab 的目录运行，使用临时工作区。回退时在空闲状态持有 DevLab 锁，核对 before-office 后通过临时链接原子切回旧镜像。生产备份和 DSH 已按用户要求暂缓，下方第 5 项暂停。
+
 ## 接手顺序
 
 1. **AUTO / APPROVAL** 优先使用已验证的云端 Tailnet HTTP CONNECT 通道、专用普通账号与固定主机密钥。仅在仓库外私有临时目录解码专用身份，退出清理。核实 Cloudflared 原启动方式和是否仍需恢复，变更前取得批准。管理员操作另行授权。

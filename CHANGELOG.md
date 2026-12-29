@@ -2,6 +2,8 @@
 
 ## 2026-12-29（北京时间）
 
+- 20:29–20:32 DevLab 增加 python3-openpyxl、python3-docx、python3-defusedxml 和 poppler-utils，旧镜像由 before-office 引用。安装 weixin-office-code 技能，未重启 Gateway。
+
 - 20:25–20:27 核对真实微信 CSV 导入、DevLab 执行与回传标记，文件桥接隔离测试 6 项通过。仅更新验收档案，未变更服务配置。
 
 - 19:48–19:50 补录云端专用 SSH 通道复验、微信忙时排队及定时任务投递证据，核对原生备份选项。微信编程仍缺少实际执行证据。本轮仅更新档案，未更改服务器配置。
